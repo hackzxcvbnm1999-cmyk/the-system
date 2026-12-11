@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061426">
+<meta name="description" content="THE SYSTEM - نظام تطوير شخصي لطالب الطب">
+<link rel="manifest" href="manifest.webmanifest">
+<title>THE SYSTEM</title>
+<style>
+:root{--bg:#061426;--panel:#0a2038;--panel2:#0d2b49;--line:#17649a;--blue:#55c5ff;--cyan:#a4e5ff;--muted:#83a9c8;--white:#eaf7ff;--green:#63e6bd;--gold:#ffd66b;--red:#ff718e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#164b78 0%,#091d34 40%,#04101f 100%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(85,197,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(85,197,255,.15) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.app{max-width:760px;margin:auto;padding:18px 15px 40px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px}.brand{letter-spacing:3px;color:var(--blue);font-weight:900;font-size:21px;text-shadow:0 0 18px #249bff}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.chip{border:1px solid #2378aa;background:#09233d;border-radius:30px;padding:8px 11px;color:var(--cyan);font-size:11px}
+.panel{background:linear-gradient(145deg,rgba(13,43,73,.95),rgba(5,22,41,.96));border:1px solid #17649a;border-radius:16px;padding:16px;box-shadow:0 0 22px #0877b322,inset 0 0 18px #1a8bc411;margin-bottom:13px;position:relative;overflow:hidden}
+.panel:after{content:"";position:absolute;top:0;right:0;width:55px;height:2px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.section-title{font-size:12px;letter-spacing:1.5px;color:var(--blue);font-weight:800;margin:0 0 13px;display:flex;justify-content:space-between;align-items:center}
+.player{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.playername{font-size:19px;font-weight:800}.rank{font-size:11px;color:var(--gold);border:1px solid #8b7337;border-radius:8px;padding:5px 9px}
+.meta{font-size:11px;color:var(--muted);margin-top:5px}.level{font-size:37px;font-weight:900;color:var(--cyan);text-shadow:0 0 20px #31b8ff;line-height:1}
+.xphead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:14px 0 7px}.bar{height:9px;border-radius:20px;background:#17344d;overflow:hidden;border:1px solid #245578}.fill{height:100%;width:0;background:linear-gradient(90deg,#1d8fff,#8ceaff);box-shadow:0 0 14px #38bfff;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#0a2946;border:1px solid #174e75;border-radius:11px;padding:10px 6px;text-align:center}.stat b{display:block;color:var(--cyan);font-size:19px}.stat small{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tab{border:1px solid #1a527c;background:#09223b;color:#9ec8e6;border-radius:22px;padding:8px 13px;font-size:11px;white-space:nowrap}.tab.active{background:#10416a;color:#dff7ff;border-color:#50bfff;box-shadow:0 0 12px #168bca55}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #17405e}.task:last-child{border:0}.check{width:23px;height:23px;flex:none;border:1.5px solid #4597c5;border-radius:7px;background:#071a2e;color:#06213a;font-weight:900;display:grid;place-items:center}.task.done .check{background:var(--green);border-color:var(--green)}.task.done .taskname{text-decoration:line-through;color:#7292a9}.taskbody{flex:1;min-width:0}.taskname{font-size:13px;font-weight:700}.taskdesc{font-size:10px;color:var(--muted);margin-top:4px}.xp{font-size:11px;color:var(--gold);white-space:nowrap}
+.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid #2b8dc1;background:linear-gradient(135deg,#0d5686,#103456);color:white;border-radius:10px;padding:11px 14px;font-weight:700;font-size:12px}.btn.secondary{background:#0a2038;border-color:#245578;color:#a8d8f4}.btn:active{transform:scale(.98)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mini{background:#0a2946;border:1px solid #174e75;border-radius:12px;padding:12px}.mini strong{display:block;font-size:20px;color:var(--cyan)}.mini span{font-size:10px;color:var(--muted)}
+.footer{text-align:center;color:#527b9b;font-size:10px;margin:22px 0}.notice{font-size:10px;color:#8db6d3;line-height:1.6}
+.modal{position:fixed;inset:0;background:#020a14dd;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{width:min(440px,100%);background:#09213a;border:1px solid #3a9ed0;border-radius:16px;padding:18px;box-shadow:0 0 35px #1598ff55}.dialog input,.dialog select{width:100%;background:#061629;color:white;border:1px solid #27658b;border-radius:9px;padding:11px;margin:6px 0 12px;font:inherit}.dialog label{font-size:11px;color:#a8cce5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0d4164;border:1px solid #55c5ff;border-radius:20px;padding:10px 16px;font-size:12px;display:none;z-index:8;box-shadow:0 0 18px #1598ff55}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.brand{font-size:18px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div><div class="brand">THE SYSTEM</div><div class="sub">PERSONAL DEVELOPMENT PROTOCOL</div></div><div class="chip" id="dateChip">DAY 01</div></header>
+ <section class="panel">
+  <div class="section-title"><span>[ PLAYER STATUS ]</span><span style="color:#7cb9df">ONLINE</span></div>
+  <div class="player"><div><div class="playername">طالب الطب</div><div class="meta">MEDICAL STUDENT · PLAYER ID: 001</div><div style="margin-top:12px"><span class="rank" id="rank">HUNTER RANK · E</span></div></div><div style="text-align:center"><div class="level" id="level">01</div><div class="meta">LEVEL</div></div></div>
+  <div class="xphead"><span>EXPERIENCE POINTS</span><b id="xpText">0 / 100 XP</b></div><div class="bar"><div class="fill" id="xpBar"></div></div>
+ </section>
+ <section class="panel">
+  <div class="section-title">[ PLAYER ATTRIBUTES ] <span style="font-size:10px;color:#739cba">STAT POINTS</span></div>
+  <div class="stats">
+   <div class="stat"><b id="str">1</b><small>STR · القوة</small></div>
+   <div class="stat"><b id="int">1</b><small>INT · الذكاء</small></div>
+   <div class="stat"><b id="vit">1</b><small>VIT · التحمل</small></div>
+   <div class="stat"><b id="dis">1</b><small>DISC · الانضباط</small></div>
+  </div>
+ </section>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-filter="all">كل المهام</button><button class="tab" data-filter="طب">Medical</button><button class="tab" data-filter="صحة">Health</button><button class="tab" data-filter="تطوير">Growth</button><button class="tab" data-filter="حياة">Life</button>
+ </div>
+ <section class="panel">
+  <div class="section-title"><span>[ DAILY QUESTS ]</span><span id="progress">0 / 0 COMPLETE</span></div>
+  <div id="taskList"></div>
+  <div class="actions"><button class="btn" id="addBtn">＋ إضافة مهمة</button><button class="btn secondary" id="resetBtn">إعادة ضبط اليوم</button></div>
+ </section>
+ <section class="panel">
+  <div class="section-title">[ DAILY REPORT ]</div>
+  <div class="grid2">
+   <div class="mini"><strong id="earned">0 XP</strong><span>XP المكتسبة اليوم</span></div>
+   <div class="mini"><strong id="completed">0%</strong><span>نسبة إنجاز المهام</span></div>
+   <div class="mini"><strong id="streak">0 days</strong><span>سلسلة الالتزام</span></div>
+   <div class="mini"><strong id="total">0 XP</strong><span>إجمالي الخبرة</span></div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="section-title">[ SYSTEM GUIDELINES ]</div>
+  <div class="notice">• أكمل المهام الواقعية فقط، ولا تسجل إنجازاً لم تقم به.<br>• وزّع الدراسة على فترات مع استراحات مناسبة.<br>• النوم والراحة جزء من تقدمك، وليسا عقوبة.<br>• هذه النسخة تحفظ بياناتك على هذا الجهاز فقط.</div>
+ </section>
+ <div class="footer">THE SYSTEM v1.0 · YOUR REAL LIFE IS THE QUEST</div>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div class="section-title">[ NEW QUEST ]</div><label>اسم المهمة</label><input id="newName" placeholder="مثال: مراجعة محاضرة Anatomy"><label>التصنيف</label><select id="newCat"><option>طب</option><option>صحة</option><option>تطوير</option><option>حياة</option></select><label>نقاط الخبرة XP (1–200)</label><input id="newXp" type="number" min="1" max="200" value="25"><div class="actions"><button class="btn" id="saveBtn">حفظ المهمة</button><button class="btn secondary" id="cancelBtn">إلغاء</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const defaults=[
+ {id:'m1',name:'حضور المحاضرات أو متابعة التسجيل',desc:'Medical Studies · الالتزام الأكاديمي',cat:'طب',xp:30},
+ {id:'m2',name:'دراسة محاضرة طبية بتركيز',desc:'Deep Study · جلسة مركزة',cat:'طب',xp:40},
+ {id:'m3',name:'حل 20 سؤال MCQ',desc:'Active Recall · اختبر فهمك',cat:'طب',xp:35},
+ {id:'m4',name:'مراجعة موضوع سابق',desc:'Spaced Repetition · تثبيت المعلومات',cat:'طب',xp:25},
+ {id:'m5',name:'مراجعة 10 مصطلحات طبية بالإنجليزية',desc:'Medical English',cat:'طب',xp:15},
+ {id:'h1',name:'مشي أو نشاط بدني لمدة 20–30 دقيقة',desc:'Physical Activity',cat:'صحة',xp:25},
+ {id:'h2',name:'شرب الماء بانتظام خلال اليوم',desc:'Hydration',cat:'صحة',xp:10},
+ {id:'h3',name:'الالتزام بوقت نوم مناسب',desc:'Recovery · لا تخصم نقاطاً عند التعثر',cat:'صحة',xp:20},
+ {id:'g1',name:'قراءة 10 صفحات أو تعلم شيء جديد',desc:'Continuous Learning',cat:'تطوير',xp:15},
+ {id:'g2',name:'10 دقائق تدريب تركيز أو تأمل',desc:'Focus Training',cat:'تطوير',xp:10},
+ {id:'l1',name:'ترتيب مكان الدراسة',desc:'Environment · بيئة منظمة',cat:'حياة',xp:10},
+ {id:'l2',name:'تخطيط مهام الغد',desc:'Daily Planning',cat:'حياة',xp:10}
+];
+const today=()=>new Date().toLocaleDateString('en-CA');
+let data=JSON.parse(localStorage.getItem('theSystemData')||'null')||{totalXP:0,streak:0,lastDone:'',day:today(),tasks:defaults.map(t=>({...t,done:false,custom:false}))};
+if(data.day!==today()){data.day=today();data.tasks=data.tasks.filter(t=>!t.custom).map(t=>({...t,done:false}));data.tasks=defaults.map(t=>({...t,done:false,custom:false}));}
+let filter='all';
+function save(){localStorage.setItem('theSystemData',JSON.stringify(data))}
+function levelInfo(xp){let level=1,remain=xp;while(remain>=level*100){remain-=level*100;level++}return {level,remain,next:level*100}}
+function rankFor(l){return l>=50?'S':l>=35?'A':l>=25?'B':l>=15?'C':l>=7?'D':'E'}
+function render(){
+ const info=levelInfo(data.totalXP),rank=rankFor(info.level);
+ document.getElementById('level').textContent=String(info.level).padStart(2,'0');
+ document.getElementById('rank').textContent='HUNTER RANK · '+rank;
+ document.getElementById('xpText').textContent=`${info.remain} / ${info.next} XP`;
+ document.getElementById('xpBar').style.width=(info.remain/info.next*100)+'%';
+ document.getElementById('str').textContent=1+Math.floor(data.totalXP/150);
+ document.getElementById('int').textContent=1+Math.floor(data.totalXP/100);
+ document.getElementById('vit').textContent=1+Math.floor(data.totalXP/200);
+ document.getElementById('dis').textContent=1+Math.floor(data.totalXP/125);
+ document.getElementById('dateChip').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'short',day:'numeric',month:'short'});
+ const list=document.getElementById('taskList');list.innerHTML='';
+ const tasks=data.tasks.filter(t=>filter==='all'||t.cat===filter);
+ tasks.forEach(t=>{const el=document.createElement('div');el.className='task'+(t.done?' done':'');el.innerHTML=`<button class="check" aria-label="إنجاز المهمة">${t.done?'✓':''}</button><div class="taskbody"><div class="taskname"></div><div class="taskdesc"></div></div><div class="xp">+${t.xp} XP</div>`;
+ el.querySelector('.taskname').textContent=t.name;el.querySelector('.taskdesc').textContent=t.desc||t.cat;
+ el.querySelector('.check').onclick=()=>toggle(t.id);list.appendChild(el)});
+ const done=data.tasks.filter(t=>t.done).length,total=data.tasks.length,earned=data.tasks.filter(t=>t.done).reduce((a,t)=>a+t.xp,0);
+ document.getElementById('progress').textContent=`${done} / ${total} COMPLETE`;
+ document.getElementById('earned').textContent=earned+' XP';
+ document.getElementById('completed').textContent=(total?Math.round(done/total*100):0)+'%';
+ document.getElementById('streak').textContent=data.streak+' days';
+ document.getElementById('total').textContent=data.totalXP+' XP';
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function toggle(id){const t=data.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;if(t.done){data.totalXP+=t.xp;toast('QUEST COMPLETE · +'+t.xp+' XP')}else{data.totalXP=Math.max(0,data.totalXP-t.xp);toast('تم إلغاء الإنجاز وخصم XP')}const done=data.tasks.filter(x=>x.done).length;if(done===data.tasks.length&&data.tasks.length){if(data.lastDone!==today()){data.streak++;data.lastDone=today()}}save();render()}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button[data-filter]');if(b){filter=b.dataset.filter;render()}};
+document.getElementById('addBtn').onclick=()=>document.getElementById('modal').classList.add('show');
+document.getElementById('cancelBtn').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('saveBtn').onclick=()=>{const name=document.getElementById('newName').value.trim(),cat=document.getElementById('newCat').value,xp=Math.max(1,Math.min(200,Number(document.getElementById('newXp').value)||25));if(!name){toast('اكتب اسم المهمة أولاً');return}data.tasks.push({id:'c'+Date.now(),name,desc:'مهمة مخصصة',cat,xp,done:false,custom:true});save();document.getElementById('newName').value='';document.getElementById('modal').classList.remove('show');filter='all';render();toast('تمت إضافة المهمة')};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('هل تريد إعادة ضبط إنجازات اليوم؟ لن يتم حذف إجمالي XP.')){data.tasks=data.tasks.filter(t=>!t.custom).map(t=>({...t,done:false}));data.tasks=defaults.map(t=>({...t,done:false,custom:false}));save();render();toast('تم تحديث المهام اليومية')}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+save();render();
+</script>
+</body></html>
